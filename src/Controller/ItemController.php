@@ -68,7 +68,7 @@ class ItemController extends AbstractController
      *
      * @param Item $feedItem The document Item (retrieving for a ParamConverter with the id)
      */
-    #[Route(path: '/item/{id}/preview', name: 'item_preview_cached', methods: ['GET'])]
+    #[Route(path: '/item/{id}/preview', name: 'item_preview_cached', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function previewCachedAction(#[MapEntity(id: 'id')] Item $feedItem): Response
     {
         return $this->render('default/Item/content.html.twig', [
