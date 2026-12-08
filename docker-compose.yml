@@ -2,13 +2,13 @@ services:
 ###> doctrine/doctrine-bundle ###
   database:
     image: mariadb:11.8.6
-    ports:
-      - "3306:3306"
     environment:
-      MYSQL_DATABASE: f43me
-      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: f43me
+      MARIADB_USER: f43me
+      MARIADB_PASSWORD: "${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env.local}"
+      MARIADB_ROOT_PASSWORD: "${DATABASE_ROOT_PASSWORD:?Set DATABASE_ROOT_PASSWORD in .env.local}"
     healthcheck:
-      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       timeout: 5s
       retries: 5
       start_period: 60s
@@ -32,7 +32,7 @@ services:
       - .env
       - .env.local
     environment:
-      DATABASE_URL: "mysql://root:root@database:3306/f43me?serverVersion=mariadb-11.8.6&charset=utf8mb4"
+      DATABASE_URL: "mysql://f43me:${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env.local}@database:3306/f43me?serverVersion=mariadb-11.8.6&charset=utf8mb4"
       LOCK_DSN: "flock"
     command: ["bash", "/usr/share/nginx/html/docker/launch-f43me.sh"]
 
