@@ -44,6 +44,7 @@
         "symfony/form": "*",
         "symfony/lock": "*",
         "symfony/monolog-bundle": "^4.0",
+        "symfony/rate-limiter": "*",
         "symfony/runtime": "*",
         "symfony/security-bundle": "*",
         "symfony/translation": "*",

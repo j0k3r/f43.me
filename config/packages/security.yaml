@@ -33,6 +33,10 @@ security:
                 check_path: login_check
                 use_referer: true
 
+            login_throttling:
+                max_attempts: 5
+                interval: '1 minute'
+
             logout: ~
 
     # Note: Only the *first* matching rule is applied
