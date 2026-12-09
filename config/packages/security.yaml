@@ -41,10 +41,11 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/(.*)\.xml, roles: PUBLIC_ACCESS}
-        - { path: ^/login, roles: PUBLIC_ACCESS}
-        - { path: ^/feed/test, roles: PUBLIC_ACCESS}
-        - { path: ^/(feed)|(logs)|(item)|(dashboard)|(login_check), roles: ROLE_ADMIN }
+        - { path: '^/$', roles: PUBLIC_ACCESS }
+        - { path: '^/[^/]+\.xml$', roles: PUBLIC_ACCESS }
+        - { path: '^/login(?:_check)?$', roles: PUBLIC_ACCESS }
+        - { path: '^/feed/test$', roles: PUBLIC_ACCESS }
+        - { path: '^/', roles: ROLE_ADMIN }
 
 when@test:
     security:
