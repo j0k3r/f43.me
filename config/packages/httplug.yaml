@@ -6,6 +6,7 @@ httplug:
                 timeout: 10
             http_methods_client: true
             plugins:
+                - 'httplug.plugin.ssrf_protection'
                 - 'httplug.plugin.redirect'
                 - 'httplug.plugin.logger'
                 - 'httplug.plugin.error'
@@ -14,3 +15,7 @@ httplug:
                         'User-Agent': f43.me/1.0
     discovery:
         client: false
+
+services:
+    httplug.plugin.ssrf_protection:
+        class: Graby\HttpClient\Plugin\ServerSideRequestForgeryProtection\ServerSideRequestForgeryProtectionPlugin
