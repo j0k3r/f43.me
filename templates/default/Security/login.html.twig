@@ -15,7 +15,7 @@
         </hgroup>
 
         {% if error %}
-            <p class="error">{{ error.message }}</p>
+            <p class="error">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
         {% endif %}
 
         <form action="{{ path('login_check') }}" method="post">
