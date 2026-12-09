@@ -77,7 +77,7 @@ class ExtractorTest extends TestCase
 
         $contentExtractor->parseContent('http://foo.bar.nowhere', 'default content');
 
-        $this->assertSame('<html/>', $contentExtractor->content);
+        $this->assertSame('<p>Custom content</p>', $contentExtractor->content);
     }
 
     public function testIsolatedParserBypassesSpecializedExtractorsButKeepsContentProcessing(): void
@@ -93,7 +93,7 @@ class ExtractorTest extends TestCase
         $improvers->method('match')->willReturn($improver);
 
         $converters = $this->createMock(ConverterChain::class);
-        $converters->expects($this->once())->method('convert')->with('<p>Improved content</p>')->willReturn('<p>Converted content</p>');
+        $converters->expects($this->once())->method('convert')->with('<p>Improved content</p>')->willReturn('<p onclick="alert(1)">Converted content</p>');
         $parser = $this->createMock(Internal::class);
         $parser->expects($this->once())->method('parse')->with($url . '?improved=1', false)->willReturn('<p>Custom content</p>');
 
@@ -103,6 +103,16 @@ class ExtractorTest extends TestCase
         $extractor->parseContent($url, null, $parser);
 
         $this->assertSame('<p>Converted content</p>', $extractor->content);
+    }
+
+    public function testFallbackContentIsSanitized(): void
+    {
+        $extractor = $this->getContentExtrator();
+        $this->graby->expects($this->once())->method('fetchContent')->willReturn($this->getGrabyContent(''));
+        $extractor->parseContent('https://example.test/article', '<img src="image.jpg" onerror="alert(1)">');
+
+        $this->assertStringContainsString('src="image.jpg"', $extractor->content);
+        $this->assertStringNotContainsString('onerror', $extractor->content);
     }
 
     public function testLegacyExternalFeedUsesGraby(): void
@@ -142,7 +152,7 @@ class ExtractorTest extends TestCase
 
                 public function getContent(): string
                 {
-                    return '<html/>';
+                    return '<p onclick="alert(1)">Custom content</p>';
                 }
             };
 

@@ -98,7 +98,7 @@ class Extractor
         }
 
         // give content to each converter to convert some html into a better one
-        $this->content = $this->converterChain->convert($this->content);
+        $this->content = HtmlSanitizer::sanitize($this->converterChain->convert($this->content));
 
         return $this;
     }

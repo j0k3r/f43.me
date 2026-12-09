@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Content\HtmlSanitizer;
 use App\Repository\ItemRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
@@ -162,7 +163,8 @@ class Item
      */
     public function getContent(): ?string
     {
-        return $this->content;
+        // Cached articles and import fallbacks must follow the same policy as fresh extractions.
+        return null === $this->content ? null : HtmlSanitizer::sanitize($this->content);
     }
 
     /**
