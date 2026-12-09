@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block h_title %}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>Two-factor authentication</h1>
+    <p id="totp-help">Enter the current six-digit code from your authenticator app.</p>
+    {% if authenticationError %}
+        <p class="error" id="totp-error" role="alert">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
+    {% endif %}
+    <form action="{{ checkPathUrl ?: path(checkPathRoute) }}" method="post">
+        <label for="auth-code">Authentication code</label>
+        <input id="auth-code" name="{{ authCodeParameterName }}" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" autocapitalize="none" spellcheck="false" aria-describedby="totp-help{% if authenticationError %} totp-error{% endif %}"{% if authenticationError %} aria-invalid="true"{% endif %} required>
+        <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+        <button type="submit">Verify code</button>
+    </form>
+    <p><a href="{{ logout_path() }}">Cancel and sign out</a></p>
+</article>
+{% endblock %}

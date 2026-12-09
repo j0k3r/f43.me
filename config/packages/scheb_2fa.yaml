@@ -1,0 +1,7 @@
+scheb_two_factor:
+    persister: App\Security\AdminUserProvider
+    totp:
+        enabled: true
+        issuer: f43.me
+        leeway: 0
+        template: default/Security/totp.html.twig

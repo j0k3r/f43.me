@@ -120,6 +120,8 @@ ADMINPASS="MY_HASHED_PASSWORD"
 > ADMINPASS="$2y$13\$BvprBNLfp6eKHtqLyN1.w.z214Q5LMEvF9LKJTn44hrMIBt3pzwNW"
 > ```
 
+Administrator login also requires TOTP. **Before deployment**, generate and configure `ADMIN_TOTP_SECRET` and enroll your authenticator as described in [Administrator TOTP](docs/totp.md), including the server-access recovery procedure. No user database migration is required.
+
 Follow these steps:
 
 ```bash

@@ -1,0 +1,8 @@
+2fa_login:
+    path: /2fa
+    controller: scheb_two_factor.form_controller::form
+    methods: [GET]
+
+2fa_login_check:
+    path: /2fa_check
+    methods: [POST]
