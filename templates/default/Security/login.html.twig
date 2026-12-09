@@ -21,6 +21,7 @@
         <form action="{{ path('login_check') }}" method="post">
             <input type="text" id="username" name="_username" placeholder="Login" aria-label="Login" autocomplete="nickname" required value="{{ last_username }}">
             <input type="password" id="password" name="_password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             <button type="submit" class="contrast">Login</button>
         </form>
     </div>
