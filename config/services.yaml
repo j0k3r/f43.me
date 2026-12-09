@@ -99,6 +99,10 @@ services:
     Graby\Monolog\Handler\GrabyHandler:
         alias: graby.log_handler
 
+    App\Monolog\SecretRedactionProcessor:
+        arguments:
+            $tumblrApiKey: '%env(TUMBLR_API_KEY)%'
+
     # custom formatter for import commande (below)
     monolog.import.formatter:
         class: Symfony\Bridge\Monolog\Formatter\ConsoleFormatter
