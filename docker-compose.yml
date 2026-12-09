@@ -34,6 +34,7 @@ services:
     environment:
       DATABASE_URL: "mysql://f43me:${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env.local}@database:3306/f43me?serverVersion=mariadb-11.8.6&charset=utf8mb4"
       LOCK_DSN: "flock"
+    working_dir: /usr/share/nginx/html
     command: ["bash", "/usr/share/nginx/html/docker/launch-f43me.sh"]
 
 volumes:
