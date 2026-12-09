@@ -87,9 +87,53 @@ services:
         tags:
             - { name: validator.constraint_validator, alias: valid_rss }
 
+    app.http_stack:
+        class: GuzzleHttp\HandlerStack
+        factory: ['GuzzleHttp\HandlerStack', create]
+        calls:
+            - [push, ['@App\HttpClient\ExtractionBudget']]
+
+    app.guzzle:
+        class: GuzzleHttp\Client
+        arguments:
+            - { handler: '@app.http_stack', timeout: 10, connect_timeout: 5, allow_redirects: false, http_errors: false }
+
+    app.http_client:
+        class: Http\Adapter\Guzzle7\Client
+        arguments: ['@app.guzzle']
+
+    app.graby_cookies:
+        class: Graby\HttpClient\Plugin\CookiePlugin
+        arguments: ['@app.graby_cookie_jar']
+
+    app.graby_cookie_jar:
+        class: Http\Message\CookieJar
+
+    app.graby_http_client:
+        class: Http\Client\Common\PluginClient
+        arguments: ['@app.http_client', ['@app.graby_cookies']]
+
+    app.imgur_stack:
+        class: GuzzleHttp\HandlerStack
+        factory: ['GuzzleHttp\HandlerStack', create]
+        calls:
+            - [push, ['@App\HttpClient\ExtractionBudget']]
+
+    app.imgur_guzzle:
+        class: GuzzleHttp\Client
+        arguments:
+            - { handler: '@app.imgur_stack', base_uri: 'https://api.imgur.com/3/', timeout: 10, connect_timeout: 5, allow_redirects: false }
+
+    Imgur\HttpClient\HttpClient:
+        arguments:
+            $client: '@app.imgur_guzzle'
+            $stack: '@app.imgur_stack'
+
     # external service
     imgur.client:
         class: Imgur\Client
+        arguments:
+            $httpClient: '@Imgur\HttpClient\HttpClient'
         calls:
             - [ setOption, [ 'client_id', "%env(IMGUR_CLIENT_ID)%" ] ]
             - [ setOption, [ 'client_secret', "%env(IMGUR_CLIENT_SECRET)%" ] ]
@@ -102,6 +146,7 @@ services:
         class: Graby\Graby
         arguments:
             $config: '@Graby\GrabyConfig'
+            $client: '@app.graby_http_client'
         calls:
             - [ setLogger, [ "@logger" ] ]
         tags:
@@ -110,6 +155,7 @@ services:
     App\Content\SiteConfigTest:
         arguments:
             $temporaryDirectory: '%kernel.cache_dir%/siteconfig-tests'
+            $httpClient: '@app.graby_http_client'
         tags:
             - { name: monolog.logger, channel: graby }
 

@@ -7,12 +7,13 @@ use Graby\GrabyConfig;
 use Graby\SiteConfig\ConfigBuilder;
 use Graby\SiteConfig\ConfigBuilderConfig;
 use GrabySiteConfig\SiteConfig\Files;
+use Psr\Http\Client\ClientInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Filesystem\Filesystem;
 
 class SiteConfigTest
 {
-    public function __construct(private GrabyConfig $config, private Filesystem $filesystem, private LoggerInterface $logger, private string $temporaryDirectory)
+    public function __construct(private GrabyConfig $config, private Filesystem $filesystem, private LoggerInterface $logger, private string $temporaryDirectory, private ?ClientInterface $httpClient = null)
     {
     }
 
@@ -59,7 +60,7 @@ class SiteConfigTest
                 siteConfig: [...$builderConfig->siteConfig, $directory],
                 hostnameRegex: $builderConfig->hostnameRegex,
             ), $this->logger);
-            $graby = new Graby($this->config, configBuilder: $builder);
+            $graby = new Graby($this->config, $this->httpClient, configBuilder: $builder);
             $graby->setLogger($this->logger);
 
             $this->logger->info('Testing custom site config for {host} with the internal parser; specialized extractors are bypassed. A redirect to another host may select another config.', ['host' => $host]);

@@ -1,9 +1,7 @@
 httplug:
     clients:
         default:
-            factory: 'httplug.factory.guzzle7'
-            config:
-                timeout: 10
+            service: app.http_client
             http_methods_client: true
             plugins:
                 - 'httplug.plugin.ssrf_protection'

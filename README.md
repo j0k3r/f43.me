@@ -30,6 +30,7 @@ Anyway, it's simple:
     - [Extractors](#extractors)
     - [Parsers](#parsers)
     - [Converters](#converters)
+    - [Public extraction tester limits](#public-extraction-tester-limits)
 - [How to use it](#how-to-use-it)
     - [Requirements](#requirements)
     - [Install](#install)
@@ -91,6 +92,14 @@ And finally, we can use some converters to transform HTML code to something diff
 For example, Instagram embed code doesn't include the image itself (this part is usually done in javascript). The Instagram converter use the Instagram extractor to retrieve the image of an embed code and put it back in the feed item content.
 
 You can find some of them in the [converter folder](https://github.com/j0k3r/f43.me/tree/master/src/Converter) (only Instagram for the moment)
+
+### Public extraction tester limits
+
+`/feed/test` remains public. POST attempts (including invalid submissions) are limited to **10 per minute per direct client IP**, using the local Symfony rate-limiter cache. Rejected requests return `429` with `Retry-After`; GET requests do not consume the quota. Forwarded-IP headers are not trusted in the current single-instance/no-proxy deployment.
+
+Siteconfigs are limited to **64 KiB in UTF-8 bytes**, and URLs to 2048 bytes. During a test, outgoing requests share a **20-second network budget**, with at most **10 wire requests** (including redirects/API calls), **5 MiB decoded per response** and **10 MiB decoded in total**. Graby, custom siteconfigs, specialized extractors and Imgur use the budgeted transports. Tests request uncompressed responses (`Accept-Encoding: identity`) and reject servers that still return compressed content, preventing decompression from bypassing the streaming cap on fallback HTTP transports. Ordinary background imports do not consume these tester budgets; HTTP calls have 10-second timeouts and 5-second connect timeouts.
+
+These application limits do not replace the web server/PHP request-body, memory, CPU or request-duration limits. In particular, the deadline is checked around network I/O and after extraction, not a hard interruption of CPU-bound XPath/DOM parsing. Configure those server limits separately. Multiple PHP instances or adding a proxy require revisiting cache sharing and trusted proxies.
 
 ## How to use it
 
