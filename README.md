@@ -131,6 +131,25 @@ APP_ENV=prod php bin/console asset-map:compile
 php bin/console doctrine:schema:create --env=prod
 ```
 
+#### Local Docker environment
+
+The Compose setup is for disposable development databases only: its startup script recreates the schema. Do not use it against production data.
+
+Generate two different passwords with `openssl rand -hex 32` and put them in the ignored `.env.local` file:
+
+```dotenv
+DATABASE_PASSWORD=<first-generated-password>
+DATABASE_ROOT_PASSWORD=<second-generated-password>
+```
+
+Use hexadecimal passwords so the application password is also safe in the database URL. Start the development stack with:
+
+```bash
+docker compose --env-file .env.local up --build
+```
+
+MariaDB is only reachable on the Docker network; PHP connects as the `f43me` user, not root. These initialization variables only apply to new database volumes. For an existing volume, create the application user and set its password/permissions manually before restarting; do not delete the volume to apply this change.
+
 #### Without RabbitMQ
 
 You just need to define these 3 cronjobs (replace all `/path/to/f43.me` with real value):
