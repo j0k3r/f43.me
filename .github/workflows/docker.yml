@@ -1,0 +1,78 @@
+name: Docker
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    name: Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_ENV_FILES: .env.local
+      COMPOSE_PROJECT_NAME: f43me-ci
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure the disposable environment
+        run: |
+          cat > .env.local <<EOF
+          APP_ENV=prod
+          APP_DEBUG=0
+          APP_SECRET=$(openssl rand -hex 32)
+          SENTRY_DSN=
+          DATABASE_PASSWORD=$(openssl rand -hex 32)
+          DATABASE_ROOT_PASSWORD=$(openssl rand -hex 32)
+          EOF
+
+      - name: Build the application image
+        run: docker compose build
+
+      - name: Install dependencies
+        run: >-
+          docker compose run --rm --no-deps -e COMPOSER_ALLOW_SUPERUSER=1 nginx-php
+          composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Start the stack
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Wait for the application
+        run: >-
+          curl --fail --silent --show-error --retry 30 --retry-all-errors
+          --retry-delay 2 --retry-max-time 180 http://127.0.0.1:8100/
+          | grep '<title>f43.me</title>'
+
+      - name: Validate the application
+        run: |
+          docker compose exec -T --user www-data nginx-php php bin/console doctrine:schema:validate
+          docker compose exec -T --user www-data nginx-php php bin/console lint:container
+
+      - name: Check HTTP routes
+        run: |
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/login
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/feed/test
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/icon.svg
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/assets/manifest.json
+          test "$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' http://127.0.0.1:8100/dashboard)" = '302 http://127.0.0.1:8100/login'
+
+      - name: Show service logs on failure
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color
+          docker compose exec -T nginx-php sh -c 'tail -n 100 var/log/*.log /var/log/nginx/f43me-error_log'
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down --volumes --remove-orphans
