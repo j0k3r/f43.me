@@ -29,7 +29,8 @@ security:
             form_login:
                 login_path: login
                 check_path: login_check
-                use_referer: true
+                default_target_path: 2fa_login
+                always_use_default_target_path: true
                 enable_csrf: true
 
             two_factor:
