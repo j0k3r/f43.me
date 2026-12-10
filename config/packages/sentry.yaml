@@ -2,6 +2,8 @@ when@prod:
     sentry:
         dsn: '%env(SENTRY_DSN)%'
         options:
+            before_send: App\Monolog\RedactedExceptionEventProcessor
+            max_request_body_size: none
             # Add request headers, cookies, IP address and the authenticated user
             # see https://docs.sentry.io/platforms/php/data-management/data-collected/ for more info
             # send_default_pii: true

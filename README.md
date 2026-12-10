@@ -33,6 +33,7 @@ Anyway, it's simple:
 - [How to use it](#how-to-use-it)
     - [Requirements](#requirements)
     - [Install](#install)
+        - [Local Docker environment](#local-docker-environment)
         - [Without RabbitMQ](#without-rabbitmq)
         - [With RabbitMQ](#with-rabbitmq)
     - [Try it](#try-it)
