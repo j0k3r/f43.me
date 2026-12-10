@@ -1,0 +1,8 @@
+services:
+    test.http_stack:
+        alias: app.http_stack
+        public: true
+
+    test.imgur_stack:
+        alias: app.imgur_stack
+        public: true

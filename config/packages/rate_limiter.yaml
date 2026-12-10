@@ -1,0 +1,6 @@
+framework:
+    rate_limiter:
+        feed_test:
+            policy: fixed_window
+            limit: 10
+            interval: '1 minute'
