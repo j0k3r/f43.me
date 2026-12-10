@@ -63,6 +63,8 @@ jobs:
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/login
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/feed/test
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/icon.svg
+          curl --fail --silent --show-error http://127.0.0.1:8100/.well-known/security.txt | grep --fixed-strings --line-regexp 'Contact: https://github.com/j0k3r/f43.me/security/advisories/new'
+          curl --fail --silent --show-error --head http://127.0.0.1:8100/.well-known/security.txt | grep --ignore-case 'content-type: text/plain; charset=utf-8'
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8100/assets/manifest.json
           test "$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' http://127.0.0.1:8100/dashboard)" = '302 http://127.0.0.1:8100/login'
 

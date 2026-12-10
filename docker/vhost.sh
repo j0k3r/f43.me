@@ -8,6 +8,12 @@ echo 'server {
     access_log /var/log/nginx/f43me-access_log;
     error_log /var/log/nginx/f43me-error_log;
 
+    location = /.well-known/security.txt {
+        default_type text/plain;
+        charset utf-8;
+        try_files $uri =404;
+    }
+
     location / {
         try_files $uri $uri/ /index.php?$args;
     }
