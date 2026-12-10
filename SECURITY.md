@@ -2,4 +2,6 @@
 
 ## Reporting a Vulnerability
 
-Please report security issues using the [Security Advisories of GitHub](https://github.com/j0k3r/f43.me/security/advisories/new).
+Please report vulnerabilities privately through [GitHub's vulnerability reporting form](https://github.com/j0k3r/f43.me/security/advisories/new), not in public issues.
+
+The same contact is published in [`security.txt`](https://f43.me/.well-known/security.txt).
