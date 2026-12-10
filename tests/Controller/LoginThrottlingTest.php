@@ -28,7 +28,8 @@ class LoginThrottlingTest extends WebTestCase
         $client->setServerParameter('REMOTE_ADDR', '203.0.113.2');
         $client->request('POST', '/login_check', ['_csrf_token' => 'csrf-token', '_username' => 'admin', '_password' => 'testadmin']);
         $client->request('GET', '/login');
-        $this->assertResponseRedirects('/dashboard');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorNotExists('.error');
     }
 
     public function testRotatingUsernamesCannotBypassTheIpLimit(): void

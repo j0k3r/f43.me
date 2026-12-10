@@ -5,6 +5,9 @@ imports:
     - { resource: converters.yaml }
     - { resource: parsers.yaml }
 
+parameters:
+    env(ADMIN_TOTP_SECRET): ''
+
 services:
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
@@ -22,6 +25,7 @@ services:
             - '../src/Improver/'
             - '../src/Parser/'
             - '../src/Entity/'
+            - '../src/Security/AdminUser.php'
             - '../src/Kernel.php'
 
     # controllers are imported separately to make sure services can be injected
@@ -29,6 +33,22 @@ services:
     App\Controller\:
         resource: '../src/Controller/'
         tags: ['controller.service_arguments']
+
+    App\Security\AdminUserProvider:
+        arguments:
+            $password: '%env(ADMINPASS)%'
+            $totpSecret: '%env(ADMIN_TOTP_SECRET)%'
+
+    App\Security\PreventTotpCodeReuse:
+        arguments:
+            $cache: '@app.totp_reuse_cache'
+
+    app.totp_reuse_cache:
+        class: Symfony\Component\Cache\Adapter\FilesystemAdapter
+        arguments:
+            $namespace: totp_reuse
+            $defaultLifetime: 60
+            $directory: '%kernel.project_dir%/var/security-cache'
 
     App\Xml\Render:
         arguments:

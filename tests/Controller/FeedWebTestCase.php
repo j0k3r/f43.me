@@ -2,9 +2,9 @@
 
 namespace App\Tests\Controller;
 
+use App\Security\AdminUserProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Security\Core\User\InMemoryUser;
 
 class FeedWebTestCase extends WebTestCase
 {
@@ -12,7 +12,7 @@ class FeedWebTestCase extends WebTestCase
     {
         $client = static::createClient();
 
-        $client->loginUser(new InMemoryUser('admin', 'testadmin', ['ROLE_ADMIN']));
+        $client->loginUser(static::getContainer()->get(AdminUserProvider::class)->loadUserByIdentifier('admin'));
 
         return $client;
     }
