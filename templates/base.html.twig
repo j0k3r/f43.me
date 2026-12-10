@@ -49,7 +49,7 @@
                     <li><a href="{{ path('log_homepage') }}" class="{% if menu is defined and 'log' == menu %}{% else %}secondary{% endif %}">Feed logs</a></li>
                     <li><a href="{{ path('feed_test') }}" class="{% if menu is defined and 'test' == menu %}{% else %}secondary{% endif %}">Test link</a></li>
                     <li><a href="{{ path('feed_new') }}" class="{% if menu is defined and 'new' == menu %}{% else %}secondary{% endif %}">New feed</a></li>
-                    <li><a href="{{ path('logout') }}" class="secondary">Logout</a></li>
+                    <li><a href="{{ logout_path() }}" class="secondary">Logout</a></li>
                 </ul>
             {% else %}
                 <ul>
