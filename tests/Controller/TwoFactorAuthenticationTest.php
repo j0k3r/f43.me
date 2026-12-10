@@ -15,7 +15,10 @@ class TwoFactorAuthenticationTest extends WebTestCase
         $client = $this->passwordLogin('203.0.113.20');
         $this->assertResponseRedirects('/2fa');
         $client->followRedirect();
-        $this->assertSelectorExists('input[name="_auth_code"]');
+        $this->assertSelectorExists('input[name="_auth_code"][autocomplete="one-time-code"][inputmode="numeric"]');
+        $this->assertSelectorCount(2, 'article.grid > div');
+        $this->assertSelectorExists('article.grid form button.contrast');
+        $this->assertSelectorExists('link[rel="stylesheet"][href*="/styles/login"]');
         $client->request('GET', '/dashboard');
         $this->assertResponseRedirects('/2fa');
         $client->request('GET', '/feed/test');
