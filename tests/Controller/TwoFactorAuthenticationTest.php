@@ -7,6 +7,7 @@ use OTPHP\TOTP;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Security\Core\User\InMemoryUser;
 
 class TwoFactorAuthenticationTest extends WebTestCase
 {
@@ -44,7 +45,7 @@ class TwoFactorAuthenticationTest extends WebTestCase
     public function testExistingPasswordOnlySessionMustSignInAgain(): void
     {
         $client = static::createClient();
-        $client->loginUser(new \Symfony\Component\Security\Core\User\InMemoryUser('admin', 'testadmin', ['ROLE_ADMIN']));
+        $client->loginUser(new InMemoryUser('admin', 'testadmin', ['ROLE_ADMIN']));
         $client->request('GET', '/login');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('input[name="_password"]');

@@ -10,9 +10,9 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 /** @implements UserProviderInterface<AdminUser> */
-final class AdminUserProvider implements UserProviderInterface, PersisterInterface
+final readonly class AdminUserProvider implements UserProviderInterface, PersisterInterface
 {
-    public function __construct(#[\SensitiveParameter] private readonly string $password, #[\SensitiveParameter] private readonly string $totpSecret)
+    public function __construct(#[\SensitiveParameter] private string $password, #[\SensitiveParameter] private string $totpSecret)
     {
     }
 

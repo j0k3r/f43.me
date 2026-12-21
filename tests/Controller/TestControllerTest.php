@@ -11,8 +11,8 @@ use Symfony\Component\Filesystem\Filesystem;
 
 class TestControllerTest extends FeedWebTestCase
 {
-    private const URL = 'https://siteconfig-controller.example/article';
-    private const HTML = '<html><head><title>Test page</title></head><body><article><p>Original article content for testing extraction without external HTTP requests.</p><p id="custom">Custom siteconfig marker</p></article></body></html>';
+    private const string URL = 'https://siteconfig-controller.example/article';
+    private const string HTML = '<html><head><title>Test page</title></head><body><article><p>Original article content for testing extraction without external HTTP requests.</p><p id="custom">Custom siteconfig marker</p></article></body></html>';
 
     private ?string $temporaryDirectory = null;
 

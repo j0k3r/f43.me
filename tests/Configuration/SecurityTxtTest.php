@@ -12,7 +12,7 @@ class SecurityTxtTest extends TestCase
         $this->assertFileExists($root . '/public/.well-known/security.txt');
         $content = file_get_contents($root . '/public/.well-known/security.txt');
         $this->assertNotFalse($content);
-        $this->assertSame(1, preg_match('//u', $content));
+        $this->assertMatchesRegularExpression('//u', $content);
         $contact = 'https://github.com/j0k3r/f43.me/security/advisories/new';
         $this->assertStringContainsString('Contact: ' . $contact . "\n", $content);
         $this->assertStringContainsString($contact, (string) file_get_contents($root . '/SECURITY.md'));

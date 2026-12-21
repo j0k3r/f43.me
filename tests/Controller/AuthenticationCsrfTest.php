@@ -2,6 +2,8 @@
 
 namespace App\Tests\Controller;
 
+use Symfony\Component\Security\Core\Exception\LogoutException;
+
 class AuthenticationCsrfTest extends FeedWebTestCase
 {
     public function testLoginRejectsMissingTokenAndForeignOrigin(): void
@@ -37,7 +39,7 @@ class AuthenticationCsrfTest extends FeedWebTestCase
             try {
                 $client->request('GET', $url, [], [], ['HTTP_REFERER' => 'https://attacker.example']);
                 $this->fail('Cross-origin logout must be rejected.');
-            } catch (\Symfony\Component\Security\Core\Exception\LogoutException) {
+            } catch (LogoutException) {
                 // Authentication must survive a rejected logout.
             }
             $client->request('GET', '/login');

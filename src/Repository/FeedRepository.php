@@ -24,7 +24,7 @@ class FeedRepository extends ServiceEntityRepository
     public function findAllOrderedByDate(?int $limit = null): array
     {
         $q = $this->createQueryBuilder('f')
-            ->orderBy('f.updatedAt', 'desc');
+            ->orderBy('f.updatedAt', \SortDirection::Descending);
 
         if (null !== $limit) {
             $q->setMaxResults($limit);
@@ -40,7 +40,7 @@ class FeedRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('f')
             ->where('f.isPrivate = :isPrivate')->setParameter('isPrivate', false)
-            ->orderBy('f.lastItemCachedAt', 'desc')
+            ->orderBy('f.lastItemCachedAt', \SortDirection::Descending)
             ->getQuery()
             ->getArrayResult();
     }

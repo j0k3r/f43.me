@@ -11,9 +11,9 @@ use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Security\Core\Exception\AuthenticationServiceException;
 
 #[AsEventListener(event: TwoFactorAuthenticationEvents::CODE_VALID)]
-final class PreventTotpCodeReuse
+final readonly class PreventTotpCodeReuse
 {
-    public function __construct(private readonly CacheItemPoolInterface $cache, private readonly LockFactory $lockFactory)
+    public function __construct(private CacheItemPoolInterface $cache, private LockFactory $lockFactory)
     {
     }
 
