@@ -13,7 +13,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 class SiteConfigTest
 {
-    public function __construct(private GrabyConfig $config, private Filesystem $filesystem, private LoggerInterface $logger, private string $temporaryDirectory, private ?ClientInterface $httpClient = null)
+    public function __construct(private readonly GrabyConfig $config, private readonly Filesystem $filesystem, private readonly LoggerInterface $logger, private readonly string $temporaryDirectory, private readonly ?ClientInterface $httpClient = null)
     {
     }
 

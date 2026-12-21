@@ -5,10 +5,11 @@ namespace App\Tests\Security;
 use App\Security\AdminUser;
 use App\Security\AdminUserProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 
 class AdminUserTest extends TestCase
 {
-    private const SECRET = 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
+    private const string SECRET = 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
 
     public function testSessionContainsNoCredentialsAndRotationInvalidatesIt(): void
     {
@@ -30,7 +31,7 @@ class AdminUserTest extends TestCase
     {
         $previous = new AdminUser('dummy-password-hash', self::SECRET);
         $provider = new AdminUserProvider('dummy-password-hash', str_repeat('A', 32));
-        $this->expectException(\Symfony\Component\Security\Core\Exception\UserNotFoundException::class);
+        $this->expectException(UserNotFoundException::class);
         $provider->refreshUser($previous);
     }
 

@@ -1,5 +1,6 @@
 <?php
 
+use Scheb\TwoFactorBundle\SchebTwoFactorBundle;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle;
 use Http\HttplugBundle\HttplugBundle;
@@ -24,7 +25,7 @@ return [
     TwigBundle::class => ['all' => true],
     TwigExtraBundle::class => ['all' => true],
     SecurityBundle::class => ['all' => true],
-    Scheb\TwoFactorBundle\SchebTwoFactorBundle::class => ['all' => true],
+    SchebTwoFactorBundle::class => ['all' => true],
     WebProfilerBundle::class => ['dev' => true, 'test' => true],
     DebugBundle::class => ['dev' => true, 'test' => true],
 ];

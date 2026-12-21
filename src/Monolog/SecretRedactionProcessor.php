@@ -9,9 +9,9 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
 #[AsMonologProcessor]
-final class SecretRedactionProcessor implements ProcessorInterface
+final readonly class SecretRedactionProcessor implements ProcessorInterface
 {
-    public function __construct(private readonly string $tumblrApiKey)
+    public function __construct(private string $tumblrApiKey)
     {
     }
 

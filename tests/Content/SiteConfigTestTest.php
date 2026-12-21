@@ -16,10 +16,10 @@ use Symfony\Component\Filesystem\Filesystem;
 
 class SiteConfigTestTest extends TestCase
 {
-    private const URL = 'https://www.siteconfig-test.example/article';
-    private const HTML = '<html><head><title>Config test</title></head><body><div id="original"><p>Original content</p></div><div id="custom"><p>Custom content</p></div></body></html>';
-    private const ORIGINAL = "body: //*[@id='original']\nautodetect_on_failure: no\n";
-    private const CUSTOM = "body: //*[@id='custom']\nautodetect_on_failure: no\n";
+    private const string URL = 'https://www.siteconfig-test.example/article';
+    private const string HTML = '<html><head><title>Config test</title></head><body><div id="original"><p>Original content</p></div><div id="custom"><p>Custom content</p></div></body></html>';
+    private const string ORIGINAL = "body: //*[@id='original']\nautodetect_on_failure: no\n";
+    private const string CUSTOM = "body: //*[@id='custom']\nautodetect_on_failure: no\n";
 
     private string $directory;
     private Filesystem $filesystem;

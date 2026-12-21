@@ -5,6 +5,7 @@ namespace App\Tests\HttpClient;
 use App\HttpClient\ExtractionBudget;
 use App\HttpClient\ExtractionLimitException;
 use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -17,7 +18,7 @@ class ExtractionBudgetWiringTest extends KernelTestCase
         $container = static::getContainer();
         foreach (['test.http_stack', 'test.imgur_stack'] as $id) {
             $stack = $container->get($id);
-            $this->assertInstanceOf(\GuzzleHttp\HandlerStack::class, $stack);
+            $this->assertInstanceOf(HandlerStack::class, $stack);
             $stack->setHandler(new MockHandler(array_fill(0, 10, new Response(200, [], '{"data":{}}'))));
         }
         $budget = $container->get(ExtractionBudget::class);

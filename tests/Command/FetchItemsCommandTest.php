@@ -126,8 +126,10 @@ class FetchItemsCommandTest extends KernelTestCase
         $records = $this->handler->getRecords();
 
         $this->assertGreaterThan(0, $records);
-        $this->assertStringContainsString('Working on', $records[0]['message']);
-        $this->assertStringContainsString('HackerNews', $records[0]['message']);
+        $message = $records[0]['message'];
+        $this->assertIsString($message);
+        $this->assertStringContainsString('Working on', $message);
+        $this->assertStringContainsString('HackerNews', $message);
     }
 
     public function testNew(): void
@@ -142,7 +144,9 @@ class FetchItemsCommandTest extends KernelTestCase
         $records = $this->handler->getRecords();
 
         $this->assertGreaterThan(0, $records);
-        $this->assertStringContainsString('Working on', $records[0]['message']);
+        $message = $records[0]['message'];
+        $this->assertIsString($message);
+        $this->assertStringContainsString('Working on', $message);
     }
 
     public function testOld(): void
@@ -157,7 +161,9 @@ class FetchItemsCommandTest extends KernelTestCase
         $records = $this->handler->getRecords();
 
         $this->assertGreaterThan(0, $records);
-        $this->assertStringContainsString('Working on', $records[0]['message']);
+        $message = $records[0]['message'];
+        $this->assertIsString($message);
+        $this->assertStringContainsString('Working on', $message);
     }
 
     public function testUsingQueue(): void

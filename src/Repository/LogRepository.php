@@ -27,7 +27,7 @@ class LogRepository extends ServiceEntityRepository
         $q = $this->createQueryBuilder('l')
             ->select('l, f')
             ->leftJoin('l.feed', 'f')
-            ->orderBy('l.id', 'DESC');
+            ->orderBy('l.id', \SortDirection::Descending);
 
         if (null !== $limit) {
             $q->setMaxResults($limit);
@@ -144,7 +144,7 @@ class LogRepository extends ServiceEntityRepository
             ->select('l, f')
             ->leftJoin('l.feed', 'f')
             ->where('f.id = :feedId')->setParameter('feedId', $feedId)
-            ->orderBy('l.id', 'desc');
+            ->orderBy('l.id', \SortDirection::Descending);
 
         if (null !== $limit) {
             $q->setMaxResults($limit);

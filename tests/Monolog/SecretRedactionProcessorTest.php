@@ -2,11 +2,15 @@
 
 namespace App\Tests\Monolog;
 
+use App\Monolog\RedactedExceptionEventProcessor;
 use App\Monolog\SecretRedactionProcessor;
 use GuzzleHttp\Psr7\Request;
 use Monolog\Handler\TestHandler;
+use Monolog\Level;
 use Monolog\Logger;
+use Monolog\LogRecord;
 use PHPUnit\Framework\TestCase;
+use Sentry\Event;
 
 class SecretRedactionProcessorTest extends TestCase
 {
@@ -38,13 +42,13 @@ class SecretRedactionProcessorTest extends TestCase
     public function testSentryRetainsStructuredExceptionsWithoutSecrets(): void
     {
         $processor = new SecretRedactionProcessor('dummy-secret-key');
-        $record = new \Monolog\LogRecord(new \DateTimeImmutable(), 'test', \Monolog\Level::Error, 'HTTP failed', [
+        $record = new LogRecord(new \DateTimeImmutable(), 'test', Level::Error, 'HTTP failed', [
             'exception' => new \InvalidArgumentException('https://example.test/?api_key=dummy-secret-key', previous: new \RuntimeException('Previous error')),
         ]);
         $clean = $processor($record);
-        $event = \Sentry\Event::createEvent();
+        $event = Event::createEvent();
         $event->setExtra(['monolog.context' => $clean->context]);
-        $event = (new \App\Monolog\RedactedExceptionEventProcessor())($event);
+        $event = (new RedactedExceptionEventProcessor())($event);
         $exceptions = $event->getExceptions();
         $this->assertCount(2, $exceptions);
         $this->assertSame(\InvalidArgumentException::class, $exceptions[1]->getType());
@@ -56,7 +60,7 @@ class SecretRedactionProcessorTest extends TestCase
     public function testEncodedParameterNamesAndExtraFieldsAreRedacted(): void
     {
         $processor = new SecretRedactionProcessor('');
-        $record = new \Monolog\LogRecord(new \DateTimeImmutable(), 'test', \Monolog\Level::Error, 'https://example.test/?api%5Fkey=hidden&limit=2', extra: ['client_secret' => 'hidden']);
+        $record = new LogRecord(new \DateTimeImmutable(), 'test', Level::Error, 'https://example.test/?api%5Fkey=hidden&limit=2', extra: ['client_secret' => 'hidden']);
         $clean = $processor($record);
         $this->assertSame('https://example.test/?api%5Fkey=[redacted]&limit=2', $clean->message);
         $this->assertSame('[redacted]', $clean->extra['client_secret']);

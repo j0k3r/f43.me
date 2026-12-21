@@ -78,7 +78,7 @@ class ItemRepository extends ServiceEntityRepository
             ->select('i.permalink')
             ->leftJoin('i.feed', 'f')
             ->where('f.id = :feedId')->setParameter('feedId', $feedId)
-            ->orderBy('i.publishedAt', 'DESC')
+            ->orderBy('i.publishedAt', \SortDirection::Descending)
             ->getQuery()
             ->getArrayResult();
 
@@ -108,7 +108,7 @@ class ItemRepository extends ServiceEntityRepository
             ->select('i, f')
             ->leftJoin('i.feed', 'f')
             ->where('f.id = :feedId')->setParameter('feedId', $feedId)
-            ->orderBy('i.publishedAt', 'desc')
+            ->orderBy('i.publishedAt', \SortDirection::Descending)
             ->setFirstResult((int) $skip)
             ->getQuery()
             ->execute();
@@ -164,9 +164,9 @@ class ItemRepository extends ServiceEntityRepository
         if (isset($options['sort_by']) && $options['sort_by']) {
             // convert `created_at` in `createdAt`
             $sort = str_replace('_a', 'A', $options['sort_by']);
-            $q->orderBy('i.' . $sort, 'DESC');
+            $q->orderBy('i.' . $sort, \SortDirection::Descending);
         } else {
-            $q->orderBy('i.publishedAt', 'DESC');
+            $q->orderBy('i.publishedAt', \SortDirection::Descending);
         }
 
         if (isset($options['limit']) && $options['limit']) {
