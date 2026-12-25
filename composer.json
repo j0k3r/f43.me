@@ -35,7 +35,7 @@
         "php-http/httplug-bundle": "^2.1",
         "scheb/2fa-bundle": "^8.0",
         "scheb/2fa-totp": "^8.0",
-        "sentry/sentry-symfony": "^5.0",
+        "sentry/sentry-symfony": "^6.0",
         "simplepie/simplepie": "^1.8",
         "stof/doctrine-extensions-bundle": "~1.1",
         "symfony/amqp-messenger": "*",
